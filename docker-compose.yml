@@ -1,0 +1,16 @@
+# Local PostgreSQL for development.
+# Put POSTGRES_PASSWORD=your-local-password in a .env file next to this one (it is git ignored).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: marketpulse
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - marketpulse-data:/var/lib/postgresql/data
+
+volumes:
+  marketpulse-data:
