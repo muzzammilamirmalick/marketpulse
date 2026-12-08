@@ -70,15 +70,20 @@ Secrets go in App Service settings, never in the repo. Double underscores stand 
 az webapp config connection-string set --resource-group $RG --name $APP \
   --connection-string-type PostgreSQL \
   --settings Default="Host=$DB.postgres.database.azure.com;Database=marketpulse;Username=$DB_ADMIN;Password=$DB_PASSWORD;Ssl Mode=Require"
+```
 
+For the public portfolio site, keep the sample data so the "Try the demo" button works, and cap Claude calls:
+
+```bash
 az webapp config appsettings set --resource-group $RG --name $APP --settings \
-  MarketData__Provider=AlphaVantage \
-  MarketData__AlphaVantageApiKey='<your Alpha Vantage key>' \
-  MarketData__RefreshMinutes=360 \
+  MarketData__Provider=Fake \
+  Scoring__MaxAiCallsPerHour=30 \
   Anthropic__ApiKey='<your Anthropic key>'
 ```
 
-Leave out the Alpha Vantage lines to run the live site on sample data. Leave out the Anthropic line to use the free keyword scorer.
+Leave out the Anthropic line and the site uses the saved sample scores, at no cost. With the key set, at most 30 Claude calls an hour are made, and the saved scores cover the rest.
+
+To track real stocks instead, set `MarketData__Provider=AlphaVantage`, `MarketData__AlphaVantageApiKey` and `MarketData__RefreshMinutes=360`. The demo button turns itself off in that mode, because the demo only uses made-up companies.
 
 Optional email alerts:
 
