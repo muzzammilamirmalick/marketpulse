@@ -1,4 +1,4 @@
-using MarketPulse.Api.Data;
+﻿using MarketPulse.Api.Data;
 using MarketPulse.Api.Jobs;
 using MarketPulse.Api.Scoring;
 using MarketPulse.Api.Sources;
@@ -9,7 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddDataSources(builder.Configuration);
 builder.Services.AddScoring(builder.Configuration);
-builder.Services.AddBackgroundJobs();
+builder.Services.AddBackgroundJobs(builder.Configuration);
 
 builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
