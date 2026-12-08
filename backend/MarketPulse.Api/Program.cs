@@ -1,5 +1,6 @@
 using MarketPulse.Api.Data;
 using MarketPulse.Api.Jobs;
+using MarketPulse.Api.Scoring;
 using MarketPulse.Api.Sources;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddDatabase(builder.Configuration);
 builder.Services.AddDataSources(builder.Configuration);
+builder.Services.AddScoring(builder.Configuration);
 builder.Services.AddBackgroundJobs();
 
 builder.Services.AddAuthorization();
