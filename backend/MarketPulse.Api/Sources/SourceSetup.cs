@@ -25,7 +25,8 @@ public static class SourceSetup
         services.AddSingleton(sp => new ProviderThrottle(
             TimeSpan.FromSeconds(sp.GetRequiredService<IOptions<MarketDataOptions>>().Value.SecondsBetweenCalls),
             sp.GetRequiredService<ILogger<ProviderThrottle>>()));
-        services.AddHttpClient<AlphaVantageClient>();
+        // The API key is in the query string, so turn off the default request logging that would print the URL.
+        services.AddHttpClient<AlphaVantageClient>().RemoveAllLoggers();
         services.AddTransient<IMarketDataSource, AlphaVantageMarketDataSource>();
         services.AddTransient<INewsSource, AlphaVantageNewsSource>();
         return services;

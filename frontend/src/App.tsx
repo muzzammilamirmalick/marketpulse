@@ -3,27 +3,22 @@ import { getMe } from './api/endpoints'
 import { Dashboard } from './pages/Dashboard'
 import { LoginPage } from './pages/LoginPage'
 
+// undefined while we check the login cookie, null when signed out.
+type Session = { email: string } | null | undefined
+
 // Shows the dashboard when signed in and the login page otherwise.
 export default function App() {
-  const [email, setEmail] = useState<string | null>(null)
-  const [checking, setChecking] = useState(true)
+  const [session, setSession] = useState<Session>(undefined)
 
-  async function checkLogin() {
-    try {
-      const me = await getMe()
-      setEmail(me.email)
-    } catch {
-      setEmail(null)
-    } finally {
-      setChecking(false)
-    }
+  function checkLogin() {
+    getMe()
+      .then((me) => setSession(me))
+      .catch(() => setSession(null))
   }
 
-  useEffect(() => {
-    checkLogin()
-  }, [])
+  useEffect(checkLogin, [])
 
-  if (checking) return null
-  if (!email) return <LoginPage onLoggedIn={checkLogin} />
-  return <Dashboard email={email} onLoggedOut={() => setEmail(null)} />
+  if (session === undefined) return null
+  if (session === null) return <LoginPage onLoggedIn={checkLogin} />
+  return <Dashboard email={session.email} onLoggedOut={() => setSession(null)} />
 }

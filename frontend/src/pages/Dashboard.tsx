@@ -19,7 +19,7 @@ export function Dashboard({ email, onLoggedOut }: Props) {
   const status = useLoad(getStatus, [])
 
   const [chosen, setChosen] = useState<string | null>(null)
-  const [focusDate, setFocusDate] = useState<string | null>(null)
+  const [selectedDate, setSelectedDate] = useState<string | null>(null)
 
   const entries = watchlist.data ?? []
   const selected = entries.find((e) => e.symbol === chosen) ?? entries[0]
@@ -27,7 +27,7 @@ export function Dashboard({ email, onLoggedOut }: Props) {
   async function handleAdd(symbol: string) {
     const added = await addTicker(symbol)
     setChosen(added.symbol)
-    setFocusDate(null)
+    setSelectedDate(null)
     watchlist.reload()
   }
 
@@ -58,7 +58,7 @@ export function Dashboard({ email, onLoggedOut }: Props) {
             onOpen={() => markAlertsRead().then(alerts.reload)}
             onSelect={(symbol, date) => {
               setChosen(symbol)
-              setFocusDate(date)
+              setSelectedDate(date)
             }}
           />
           <span className="muted small user">{email}</span>
@@ -75,7 +75,7 @@ export function Dashboard({ email, onLoggedOut }: Props) {
             selected={selected?.symbol ?? null}
             onSelect={(symbol) => {
               setChosen(symbol)
-              setFocusDate(null)
+              setSelectedDate(null)
             }}
             onAdd={handleAdd}
             onRemove={handleRemove}
@@ -85,7 +85,7 @@ export function Dashboard({ email, onLoggedOut }: Props) {
         <main>
           {watchlist.error && <div className="notice">{watchlist.error}</div>}
           {selected ? (
-            <TickerDetail key={selected.symbol} entry={selected} focusDate={focusDate} />
+            <TickerDetail key={selected.symbol} entry={selected} selectedDate={selectedDate} onSelectDate={setSelectedDate} />
           ) : (
             !watchlist.loading && <Welcome />
           )}

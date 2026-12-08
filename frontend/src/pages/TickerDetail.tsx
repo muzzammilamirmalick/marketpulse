@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { getChart, getCorrelation, getNews, getSignals, getSummary } from '../api/endpoints'
 import type { ChartRange, WatchlistEntry } from '../api/types'
 import { CorrelationCard } from '../components/CorrelationCard'
@@ -11,16 +11,14 @@ import { useLoad } from '../lib/useLoad'
 
 interface Props {
   entry: WatchlistEntry
-  focusDate: string | null
+  // The day picked on the chart, in a signal, or in an alert. Null means "latest".
+  selectedDate: string | null
+  onSelectDate: (date: string | null) => void
 }
 
-export function TickerDetail({ entry, focusDate }: Props) {
+export function TickerDetail({ entry, selectedDate, onSelectDate }: Props) {
   const symbol = entry.symbol
   const [range, setRange] = useState<ChartRange>('3M')
-  const [selectedDate, setSelectedDate] = useState<string | null>(focusDate)
-
-  // An alert can point at a day, so follow it when it changes.
-  useEffect(() => setSelectedDate(focusDate), [focusDate])
 
   // When the background job saves new data, these times change and everything below reloads.
   const updated = `${entry.pricesUpdatedAtUtc}|${entry.newsUpdatedAtUtc}`
@@ -59,7 +57,7 @@ export function TickerDetail({ entry, focusDate }: Props) {
         range={range}
         selectedDate={selectedDate}
         onRangeChange={setRange}
-        onSelectDate={setSelectedDate}
+        onSelectDate={onSelectDate}
       />
 
       <div className="two-col">
@@ -68,8 +66,8 @@ export function TickerDetail({ entry, focusDate }: Props) {
       </div>
 
       <div className="two-col wide-left">
-        <NewsFeed news={news.data} selectedDate={selectedDate} onClearDate={() => setSelectedDate(null)} />
-        <SignalsPanel signals={signals.data} onSelectDate={setSelectedDate} />
+        <NewsFeed news={news.data} selectedDate={selectedDate} onClearDate={() => onSelectDate(null)} />
+        <SignalsPanel signals={signals.data} onSelectDate={onSelectDate} />
       </div>
     </div>
   )

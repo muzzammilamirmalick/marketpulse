@@ -1,33 +1,30 @@
 import { useEffect, useState } from 'react'
 
+interface LoadState<T> {
+  key: string
+  data?: T
+  error?: string
+}
+
 // Loads data when the inputs change and keeps track of errors.
 // Pass refreshMs to reload on a timer so the page stays live.
 export function useLoad<T>(load: () => Promise<T>, inputs: unknown[], refreshMs?: number) {
-  const [data, setData] = useState<T | undefined>(undefined)
-  const [error, setError] = useState<string | null>(null)
-  const [version, setVersion] = useState(0)
-
-  // Turn the inputs into one string so the effects below have a fixed list of dependencies.
+  // Turn the inputs into one string so the effect below has a fixed list of dependencies.
   const key = JSON.stringify(inputs)
-
-  // New inputs (for example a different ticker) should not show the old data.
-  useEffect(() => {
-    setData(undefined)
-    setError(null)
-  }, [key])
+  const [state, setState] = useState<LoadState<T>>({ key: '' })
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     // Ignore a slow reply that arrives after the inputs have already changed.
     let ignore = false
     load()
-      .then((result) => {
-        if (!ignore) {
-          setData(result)
-          setError(null)
-        }
+      .then((data) => {
+        if (!ignore) setState({ key, data })
       })
       .catch((e: unknown) => {
-        if (!ignore) setError(e instanceof Error ? e.message : 'Something went wrong.')
+        const error = e instanceof Error ? e.message : 'Something went wrong.'
+        // Keep showing the last good data for these inputs when a reload fails.
+        if (!ignore) setState((prev) => ({ key, data: prev.key === key ? prev.data : undefined, error }))
       })
     return () => {
       ignore = true
@@ -41,8 +38,13 @@ export function useLoad<T>(load: () => Promise<T>, inputs: unknown[], refreshMs?
     return () => clearInterval(timer)
   }, [refreshMs])
 
-  const reload = () => setVersion((v) => v + 1)
-  const loading = data === undefined && error === null
+  // Data saved for older inputs (for example the previous ticker) is never shown.
+  const current: LoadState<T> = state.key === key ? state : { key }
 
-  return { data, error, loading, reload }
+  return {
+    data: current.data,
+    error: current.error ?? null,
+    loading: current.data === undefined && current.error === undefined,
+    reload: () => setVersion((v) => v + 1),
+  }
 }
