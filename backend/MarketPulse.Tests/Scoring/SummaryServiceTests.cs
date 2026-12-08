@@ -21,7 +21,7 @@ public class SummaryServiceTests
     {
         _db.Articles.Add(new Article
         {
-            Symbol = "AAPL",
+            Symbol = "ZPHR",
             Headline = headline,
             Url = Guid.NewGuid().ToString(),
             PublishedAtUtc = Today.AddHours(-1),
@@ -33,13 +33,13 @@ public class SummaryServiceTests
     [Fact]
     public async Task WritesSummary_AndOnlyRewritesWhenNewHeadlinesArrive()
     {
-        _writer.Setup(w => w.WriteAsync("AAPL", It.IsAny<IReadOnlyList<ScoredHeadline>>(), It.IsAny<CancellationToken>()))
+        _writer.Setup(w => w.WriteAsync("ZPHR", It.IsAny<IReadOnlyList<ScoredHeadline>>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("Summary text");
         AddScoredArticle("A", 0.4);
         AddScoredArticle("B", -0.2);
 
-        await CreateService().UpdateSummariesAsync("AAPL");
-        await CreateService().UpdateSummariesAsync("AAPL");
+        await CreateService().UpdateSummariesAsync("ZPHR");
+        await CreateService().UpdateSummariesAsync("ZPHR");
 
         DailySummary summary = _db.DailySummaries.Single();
         Assert.Equal(2, summary.HeadlineCount);
@@ -47,7 +47,7 @@ public class SummaryServiceTests
         _writer.Verify(w => w.WriteAsync(It.IsAny<string>(), It.IsAny<IReadOnlyList<ScoredHeadline>>(), It.IsAny<CancellationToken>()), Times.Once);
 
         AddScoredArticle("C", 0.9);
-        await CreateService().UpdateSummariesAsync("AAPL");
+        await CreateService().UpdateSummariesAsync("ZPHR");
 
         Assert.Equal(3, _db.DailySummaries.Single().HeadlineCount);
         _writer.Verify(w => w.WriteAsync(It.IsAny<string>(), It.IsAny<IReadOnlyList<ScoredHeadline>>(), It.IsAny<CancellationToken>()), Times.Exactly(2));

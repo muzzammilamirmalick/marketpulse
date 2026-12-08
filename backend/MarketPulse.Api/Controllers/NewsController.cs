@@ -34,7 +34,8 @@ public class NewsController(AppDbContext db) : ControllerBase
                 a.Url,
                 a.PublishedAtUtc,
                 a.HeadlineScore == null ? null : a.HeadlineScore.Score,
-                a.HeadlineScore == null ? null : a.HeadlineScore.Reason))
+                a.HeadlineScore == null ? null : a.HeadlineScore.Reason,
+                a.HeadlineScore == null ? null : a.HeadlineScore.ScoredBy))
             .ToListAsync(cancellationToken);
     }
 }

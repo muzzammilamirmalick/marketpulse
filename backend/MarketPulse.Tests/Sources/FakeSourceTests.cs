@@ -12,10 +12,10 @@ public class FakeSourceTests
     {
         var source = new FakeMarketDataSource(CreateStore(new DateTime(2026, 12, 8)));
 
-        var ticker = await source.FindTickerAsync("aapl");
+        var ticker = await source.FindTickerAsync("zphr");
 
         Assert.NotNull(ticker);
-        Assert.Equal("AAPL", ticker.Symbol);
+        Assert.Equal("ZPHR", ticker.Symbol);
     }
 
     [Fact]
@@ -32,7 +32,7 @@ public class FakeSourceTests
         // Sample data ends on Friday 2026-12-04. Three weeks later it should end on Friday 2026-12-25.
         var source = new FakeMarketDataSource(CreateStore(new DateTime(2026, 12, 29)));
 
-        var prices = await source.GetDailyClosesAsync("MSFT");
+        var prices = await source.GetDailyClosesAsync("QWNT");
 
         Assert.Equal(new DateOnly(2026, 12, 25), prices.Max(p => p.Date));
         Assert.All(prices, p => Assert.NotEqual(DayOfWeek.Saturday, p.Date.DayOfWeek));
@@ -44,7 +44,7 @@ public class FakeSourceTests
         var today = new DateTime(2026, 12, 4, 10, 0, 0, DateTimeKind.Utc);
         var source = new FakeNewsSource(CreateStore(today));
 
-        var news = await source.GetNewsAsync("NVDA");
+        var news = await source.GetNewsAsync("BLTX");
 
         Assert.NotEmpty(news);
         Assert.All(news, n => Assert.True(n.PublishedAtUtc <= today));

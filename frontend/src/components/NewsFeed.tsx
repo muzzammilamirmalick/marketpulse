@@ -35,6 +35,7 @@ export function NewsFeed({ news, selectedDate, onClearDate }: Props) {
                 {item.source} · {formatTime(item.publishedAtUtc)}
               </div>
               {item.reason && <div className="reason">{item.reason}</div>}
+              {item.scoredBy && <div className="muted tiny">Scored by {item.scoredBy}</div>}
             </div>
           </li>
         ))}

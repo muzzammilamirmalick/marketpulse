@@ -1,34 +1,34 @@
 [
   {
-    "symbol": "AAPL",
-    "name": "Apple"
+    "symbol": "ZPHR",
+    "name": "Zephyrline Aerospace"
   },
   {
-    "symbol": "MSFT",
-    "name": "Microsoft"
+    "symbol": "QWNT",
+    "name": "Quillwind Software"
   },
   {
-    "symbol": "NVDA",
-    "name": "Nvidia"
+    "symbol": "BLTX",
+    "name": "Boltrix Semiconductors"
   },
   {
-    "symbol": "TSLA",
-    "name": "Tesla"
+    "symbol": "VXLA",
+    "name": "Vexla Motors"
   },
   {
-    "symbol": "JPM",
-    "name": "JPMorgan Chase"
+    "symbol": "MRWD",
+    "name": "Marrowood Bank"
   },
   {
-    "symbol": "AMZN",
-    "name": "Amazon"
+    "symbol": "FJRD",
+    "name": "Fjordline Logistics"
   },
   {
-    "symbol": "GOOGL",
-    "name": "Alphabet"
+    "symbol": "KRVO",
+    "name": "Kerova Therapeutics"
   },
   {
-    "symbol": "META",
-    "name": "Meta Platforms"
+    "symbol": "HYVN",
+    "name": "Hyvana Foods"
   }
 ]

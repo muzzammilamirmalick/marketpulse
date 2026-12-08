@@ -4,15 +4,16 @@ import { AlertsMenu } from '../components/AlertsMenu'
 import { Footer } from '../components/Footer'
 import { Logo } from '../components/Logo'
 import { Watchlist } from '../components/Watchlist'
+import type { Me } from '../api/types'
 import { useLoad } from '../lib/useLoad'
 import { TickerDetail } from './TickerDetail'
 
 interface Props {
-  email: string
+  me: Me
   onLoggedOut: () => void
 }
 
-export function Dashboard({ email, onLoggedOut }: Props) {
+export function Dashboard({ me, onLoggedOut }: Props) {
   // Poll the watchlist so new prices and "last updated" times show up on their own.
   const watchlist = useLoad(getWatchlist, [], 15000)
   const alerts = useLoad(getAlerts, [], 30000)
@@ -50,6 +51,11 @@ export function Dashboard({ email, onLoggedOut }: Props) {
           <div className="status-pills">
             <span className="pill">{status.data.marketData}</span>
             <span className="pill">{status.data.scoring}</span>
+            {status.data.aiCallsLeftThisHour !== null && (
+              <span className="pill" title="Claude calls are capped per hour. Saved sample scores are used after that.">
+                {status.data.aiCallsLeftThisHour} AI calls left this hour
+              </span>
+            )}
           </div>
         )}
         <div className="topbar-right">
@@ -61,9 +67,15 @@ export function Dashboard({ email, onLoggedOut }: Props) {
               setSelectedDate(date)
             }}
           />
-          <span className="muted small user">{email}</span>
+          {me.isDemo ? (
+            <span className="pill demo-pill" title="Your changes are cleared every night.">
+              Demo account
+            </span>
+          ) : (
+            <span className="muted small user">{me.email}</span>
+          )}
           <button className="ghost" onClick={handleLogout}>
-            Log out
+            {me.isDemo ? 'Exit demo' : 'Log out'}
           </button>
         </div>
       </header>
@@ -105,7 +117,7 @@ function Welcome() {
         MarketPulse reads the news about each stock, scores every headline from -1 to +1, and draws that score next to
         the price so you can see whether the news moved it.
       </p>
-      <p className="muted">With the sample data, try AAPL, MSFT, NVDA, TSLA, JPM, AMZN, GOOGL or META.</p>
+      <p className="muted">With the sample data, try ZPHR, QWNT, BLTX, VXLA, MRWD, FJRD, KRVO or HYVN.</p>
     </section>
   )
 }

@@ -18,8 +18,8 @@ public class AlertServiceTests
         _db.Users.AddRange(
             new AppUser { Id = "u1", Email = "one@example.com", UserName = "one@example.com" },
             new AppUser { Id = "u2", Email = "two@example.com", UserName = "two@example.com" });
-        _db.WatchlistItems.Add(new WatchlistItem { UserId = "u1", Symbol = "AAPL" });
-        _db.WatchlistItems.Add(new WatchlistItem { UserId = "u2", Symbol = "MSFT" });
+        _db.WatchlistItems.Add(new WatchlistItem { UserId = "u1", Symbol = "ZPHR" });
+        _db.WatchlistItems.Add(new WatchlistItem { UserId = "u2", Symbol = "QWNT" });
         _db.SaveChanges();
     }
 
@@ -32,7 +32,7 @@ public class AlertServiceTests
 
     private static Signal NewSignal(int daysAgo) => new()
     {
-        Symbol = "AAPL",
+        Symbol = "ZPHR",
         Type = "PriceMove",
         Date = DateOnly.FromDateTime(Now).AddDays(-daysAgo),
         Message = "Price rose 5%",
@@ -53,7 +53,7 @@ public class AlertServiceTests
     {
         await CreateService(emailOn: true).CreateAlertsAsync([NewSignal(0)]);
 
-        _email.Verify(e => e.SendAsync("one@example.com", It.Is<string>(s => s.Contains("AAPL")), It.Is<string>(b => b.Contains("Not financial advice")), It.IsAny<CancellationToken>()), Times.Once);
+        _email.Verify(e => e.SendAsync("one@example.com", It.Is<string>(s => s.Contains("ZPHR")), It.Is<string>(b => b.Contains("Not financial advice")), It.IsAny<CancellationToken>()), Times.Once);
         Assert.True(_db.Alerts.Single().EmailSent);
     }
 

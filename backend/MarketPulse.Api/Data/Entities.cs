@@ -4,6 +4,8 @@ namespace MarketPulse.Api.Data;
 
 public class AppUser : IdentityUser
 {
+    public DateTime CreatedAtUtc { get; set; }
+
     public List<WatchlistItem> Watchlist { get; set; } = [];
 }
 

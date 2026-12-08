@@ -1,3 +1,4 @@
+using MarketPulse.Api.Demo;
 using MarketPulse.Api.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -32,7 +33,8 @@ public class AlertService(
                 db.Alerts.Add(alert);
                 created++;
 
-                if (options.Value.EmailEnabled && !string.IsNullOrWhiteSpace(user.Email))
+                // Demo accounts use made-up addresses, so never email them.
+                if (options.Value.EmailEnabled && !string.IsNullOrWhiteSpace(user.Email) && !DemoService.IsDemoEmail(user.Email))
                 {
                     alert.EmailSent = await TrySendEmailAsync(user.Email, signal, cancellationToken);
                 }

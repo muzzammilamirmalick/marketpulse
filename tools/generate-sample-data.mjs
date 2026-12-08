@@ -1,6 +1,6 @@
 // Builds the saved sample data used by the fake market and news sources.
 // Run with: node tools/generate-sample-data.mjs
-// The numbers are invented. A fixed seed keeps the output the same every run.
+// Every company, price and headline here is made up. A fixed seed keeps the output the same every run.
 
 import { writeFileSync, mkdirSync } from "node:fs";
 
@@ -9,51 +9,53 @@ const endDate = new Date(Date.UTC(2026, 11, 4)); // a Friday
 const tradingDays = 260;
 
 const tickers = [
-  { symbol: "AAPL", name: "Apple", start: 190 },
-  { symbol: "MSFT", name: "Microsoft", start: 410 },
-  { symbol: "NVDA", name: "Nvidia", start: 120 },
-  { symbol: "TSLA", name: "Tesla", start: 240 },
-  { symbol: "JPM", name: "JPMorgan Chase", start: 205 },
-  { symbol: "AMZN", name: "Amazon", start: 180 },
-  { symbol: "GOOGL", name: "Alphabet", start: 165 },
-  { symbol: "META", name: "Meta Platforms", start: 500 },
+  { symbol: "ZPHR", name: "Zephyrline Aerospace", short: "Zephyrline", start: 190 },
+  { symbol: "QWNT", name: "Quillwind Software", short: "Quillwind", start: 410 },
+  { symbol: "BLTX", name: "Boltrix Semiconductors", short: "Boltrix", start: 120 },
+  { symbol: "VXLA", name: "Vexla Motors", short: "Vexla", start: 240 },
+  { symbol: "MRWD", name: "Marrowood Bank", short: "Marrowood", start: 205 },
+  { symbol: "FJRD", name: "Fjordline Logistics", short: "Fjordline", start: 180 },
+  { symbol: "KRVO", name: "Kerova Therapeutics", short: "Kerova", start: 165 },
+  { symbol: "HYVN", name: "Hyvana Foods", short: "Hyvana", start: 95 },
 ];
 
+// Each template has a saved score and reason. The app uses these when no
+// Anthropic key is set, or when the hourly AI budget has been used up.
 const positive = [
-  "{name} beats quarterly earnings estimates",
-  "{name} raises full-year revenue guidance",
-  "Analysts upgrade {name} to buy",
-  "{name} announces new share buyback program",
-  "{name} shares rise on strong product demand",
-  "{name} wins major enterprise contract",
-  "{name} reports record quarterly sales",
-  "{name} expands into new markets with upbeat outlook",
-  "Investors cheer {name} cost-cutting plan",
-  "{name} raises dividend for shareholders",
+  ["{name} beats quarterly earnings estimates", 0.7, "Beating earnings estimates usually lifts the stock."],
+  ["{name} raises full-year revenue guidance", 0.75, "Higher guidance signals management expects stronger sales."],
+  ["Analysts upgrade {name} to buy", 0.6, "An analyst upgrade often draws new buyers."],
+  ["{name} announces new share buyback program", 0.5, "Buybacks return cash to shareholders and support the price."],
+  ["{name} shares rise on strong product demand", 0.55, "Strong demand points to healthy future sales."],
+  ["{name} wins major enterprise contract", 0.6, "A large contract adds reliable revenue."],
+  ["{name} reports record quarterly sales", 0.7, "Record sales show the business is growing."],
+  ["{name} expands into new markets with upbeat outlook", 0.45, "Expansion with a confident outlook suggests growth ahead."],
+  ["Investors cheer {name} cost-cutting plan", 0.4, "Lower costs can raise profits, and investors reacted well."],
+  ["{name} raises dividend for shareholders", 0.45, "A higher dividend signals confidence in steady cash flow."],
 ];
 
 const negative = [
-  "{name} misses quarterly earnings estimates",
-  "{name} cuts full-year revenue guidance",
-  "Analysts downgrade {name} to sell",
-  "{name} faces new regulatory investigation",
-  "{name} shares fall after weak sales report",
-  "{name} recalls products over safety concerns",
-  "{name} loses key executive amid restructuring",
-  "{name} hit by lawsuit over business practices",
-  "Supply chain problems weigh on {name}",
-  "{name} warns of slowing customer demand",
+  ["{name} misses quarterly earnings estimates", -0.7, "Missing estimates usually pushes the stock down."],
+  ["{name} cuts full-year revenue guidance", -0.75, "Lower guidance means management expects weaker sales."],
+  ["Analysts downgrade {name} to sell", -0.6, "A downgrade to sell can trigger selling."],
+  ["{name} faces new regulatory investigation", -0.55, "An investigation creates legal risk and uncertainty."],
+  ["{name} shares fall after weak sales report", -0.6, "Weak sales point to slowing business."],
+  ["{name} recalls products over safety concerns", -0.65, "Recalls cost money and can hurt the brand."],
+  ["{name} loses key executive amid restructuring", -0.45, "Losing a leader during a shake-up adds uncertainty."],
+  ["{name} hit by lawsuit over business practices", -0.5, "A lawsuit may lead to fines and bad press."],
+  ["Supply chain problems weigh on {name}", -0.45, "Supply problems can delay products and cut sales."],
+  ["{name} warns of slowing customer demand", -0.65, "A demand warning suggests lower future revenue."],
 ];
 
 const neutral = [
-  "{name} to hold annual shareholder meeting",
-  "{name} schedules earnings call for next month",
-  "{name} names new board member",
-  "What to watch from {name} this week",
-  "{name} files routine quarterly report",
-  "{name} hosts developer conference",
-  "{name} updates its corporate website",
-  "{name} shares trade flat in quiet session",
+  ["{name} to hold annual shareholder meeting", 0, "A routine meeting with no clear effect on the business."],
+  ["{name} schedules earnings call for next month", 0, "Announcing a date says nothing about the results."],
+  ["{name} names new board member", 0.05, "Board changes rarely move the stock on their own."],
+  ["What to watch from {name} this week", 0, "A preview with no new information."],
+  ["{name} files routine quarterly report", 0, "A routine filing with no surprise in the headline."],
+  ["{name} hosts developer conference", 0.1, "Events can build interest, but the headline has no news."],
+  ["{name} updates its corporate website", 0, "A website update has no effect on the business."],
+  ["{name} shares trade flat in quiet session", 0, "Flat trading shows no reaction either way."],
 ];
 
 const sources = ["Sample Wire", "Demo Markets Daily", "Example Finance News"];
@@ -125,7 +127,7 @@ for (const ticker of tickers) {
       const id = `${ticker.symbol}-${date.toISOString().slice(0, 10)}-${i}`;
       news.push({
         ticker: ticker.symbol,
-        headline: pick(list).replace("{name}", ticker.name),
+        headline: pick(list)[0].replace("{name}", ticker.short),
         source: pick(sources),
         url: `https://example.com/news/${id.toLowerCase()}`,
         publishedAt: published.toISOString(),
@@ -136,6 +138,14 @@ for (const ticker of tickers) {
   }
 }
 
+// One saved score per possible headline, keyed by the exact headline text.
+const scores = {};
+for (const ticker of tickers) {
+  for (const [template, score, reason] of [...positive, ...negative, ...neutral]) {
+    scores[template.replace("{name}", ticker.short)] = { score, reason };
+  }
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(
   `${outDir}/tickers.json`,
@@ -143,4 +153,5 @@ writeFileSync(
 );
 writeFileSync(`${outDir}/prices.json`, JSON.stringify(prices));
 writeFileSync(`${outDir}/news.json`, JSON.stringify(news));
-console.log(`Wrote ${tickers.length} tickers, ${dates.length} days, ${news.length} headlines to ${outDir}`);
+writeFileSync(`${outDir}/scores.json`, JSON.stringify(scores, null, 2));
+console.log(`Wrote ${tickers.length} tickers, ${dates.length} days, ${news.length} headlines, ${Object.keys(scores).length} saved scores to ${outDir}`);

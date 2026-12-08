@@ -12,14 +12,14 @@ public class SignalServiceTests
     private SignalService CreateService() => new(_db, new FixedClock(Now));
 
     private void AddClose(int daysAgo, decimal close) =>
-        _db.DailyPrices.Add(new DailyPrice { Symbol = "AAPL", Date = DateOnly.FromDateTime(Now).AddDays(-daysAgo), Close = close });
+        _db.DailyPrices.Add(new DailyPrice { Symbol = "ZPHR", Date = DateOnly.FromDateTime(Now).AddDays(-daysAgo), Close = close });
 
     private void AddHeadline(int daysAgo, double score)
     {
         string id = Guid.NewGuid().ToString();
         _db.Articles.Add(new Article
         {
-            Symbol = "AAPL",
+            Symbol = "ZPHR",
             Headline = id,
             Url = id,
             PublishedAtUtc = Now.Date.AddDays(-daysAgo).AddHours(10),
@@ -34,8 +34,8 @@ public class SignalServiceTests
         AddClose(1, 106);
         _db.SaveChanges();
 
-        var first = await CreateService().EvaluateAsync("AAPL");
-        var second = await CreateService().EvaluateAsync("AAPL");
+        var first = await CreateService().EvaluateAsync("ZPHR");
+        var second = await CreateService().EvaluateAsync("ZPHR");
 
         Signal signal = Assert.Single(first);
         Assert.Equal(SignalRules.PriceMoveType, signal.Type);
@@ -53,7 +53,7 @@ public class SignalServiceTests
         AddHeadline(0, -0.4);
         _db.SaveChanges();
 
-        var signals = await CreateService().EvaluateAsync("AAPL");
+        var signals = await CreateService().EvaluateAsync("ZPHR");
 
         Signal drop = Assert.Single(signals, s => s.Type == SignalRules.SentimentDropType);
         Assert.Equal(DateOnly.FromDateTime(Now), drop.Date);
@@ -67,7 +67,7 @@ public class SignalServiceTests
         for (int i = 0; i < 6; i++) AddHeadline(0, 0);
         _db.SaveChanges();
 
-        var signals = await CreateService().EvaluateAsync("AAPL");
+        var signals = await CreateService().EvaluateAsync("ZPHR");
 
         Signal spike = Assert.Single(signals, s => s.Type == SignalRules.NewsSpikeType);
         Assert.Equal(6, spike.Value);

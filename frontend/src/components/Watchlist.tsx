@@ -19,7 +19,7 @@ export function Watchlist({ entries, selected, onSelect, onAdd, onRemove }: Prop
     event.preventDefault()
     const clean = symbol.trim().toUpperCase()
     if (!/^[A-Z][A-Z.-]{0,9}$/.test(clean)) {
-      setError('Enter a ticker symbol like AAPL.')
+      setError('Enter a ticker symbol like ZPHR.')
       return
     }
 
@@ -41,7 +41,7 @@ export function Watchlist({ entries, selected, onSelect, onAdd, onRemove }: Prop
       <form className="add-form" onSubmit={handleSubmit}>
         <input
           aria-label="Ticker symbol"
-          placeholder="Add ticker, e.g. NVDA"
+          placeholder="Add ticker, e.g. BLTX"
           value={symbol}
           onChange={(e) => setSymbol(e.target.value)}
           maxLength={10}

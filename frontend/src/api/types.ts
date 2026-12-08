@@ -26,6 +26,7 @@ export interface NewsEntry {
   publishedAtUtc: string
   score: number | null
   reason: string | null
+  scoredBy: string | null
 }
 
 export interface SummaryEntry {
@@ -71,6 +72,13 @@ export interface StatusEntry {
   marketData: string
   scoring: string
   emailAlerts: boolean
+  demoEnabled: boolean
+  aiCallsLeftThisHour: number | null
+}
+
+export interface Me {
+  email: string
+  isDemo: boolean
 }
 
 export type ChartRange = '1M' | '3M' | '1Y'

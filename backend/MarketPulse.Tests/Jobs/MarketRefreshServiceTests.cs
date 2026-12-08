@@ -20,13 +20,13 @@ public class MarketRefreshServiceTests
     private void GivenPrices(params decimal[] closes)
     {
         var points = closes.Select((c, i) => new PricePoint(new DateOnly(2026, 12, 1).AddDays(i), c)).ToList();
-        _market.Setup(m => m.GetDailyClosesAsync("AAPL", It.IsAny<CancellationToken>())).ReturnsAsync(points);
+        _market.Setup(m => m.GetDailyClosesAsync("ZPHR", It.IsAny<CancellationToken>())).ReturnsAsync(points);
     }
 
     private void GivenNews(params string[] urls)
     {
-        var items = urls.Select(u => new NewsItem("AAPL", "Headline " + u, "Sample Wire", u, _clock.Now)).ToList();
-        _news.Setup(n => n.GetNewsAsync("AAPL", It.IsAny<CancellationToken>())).ReturnsAsync(items);
+        var items = urls.Select(u => new NewsItem("ZPHR", "Headline " + u, "Sample Wire", u, _clock.Now)).ToList();
+        _news.Setup(n => n.GetNewsAsync("ZPHR", It.IsAny<CancellationToken>())).ReturnsAsync(items);
     }
 
     [Fact]
@@ -35,7 +35,7 @@ public class MarketRefreshServiceTests
         GivenPrices(100, 101, 102);
         GivenNews("u1", "u2");
 
-        await CreateService().RefreshAsync("AAPL");
+        await CreateService().RefreshAsync("ZPHR");
 
         Assert.Equal(3, _db.DailyPrices.Count());
         Assert.Equal(2, _db.Articles.Count());
@@ -50,11 +50,11 @@ public class MarketRefreshServiceTests
     {
         GivenPrices(100, 101);
         GivenNews("u1");
-        await CreateService().RefreshAsync("AAPL");
+        await CreateService().RefreshAsync("ZPHR");
 
         GivenPrices(100, 105, 106);
         GivenNews("u1", "u2", "u2");
-        await CreateService().RefreshAsync("AAPL");
+        await CreateService().RefreshAsync("ZPHR");
 
         Assert.Equal(3, _db.DailyPrices.Count());
         Assert.Equal(105, _db.DailyPrices.Single(p => p.Date == new DateOnly(2026, 12, 2)).Close);
@@ -64,10 +64,10 @@ public class MarketRefreshServiceTests
     [Fact]
     public async Task ProviderFailure_IsRecordedWithoutThrowing()
     {
-        _market.Setup(m => m.GetDailyClosesAsync("AAPL", It.IsAny<CancellationToken>()))
+        _market.Setup(m => m.GetDailyClosesAsync("ZPHR", It.IsAny<CancellationToken>()))
             .ThrowsAsync(new HttpRequestException("timeout"));
 
-        await CreateService().RefreshAsync("AAPL");
+        await CreateService().RefreshAsync("ZPHR");
 
         Assert.NotNull(_db.Stocks.Single().LastError);
         Assert.Null(_db.Stocks.Single().PricesUpdatedAtUtc);

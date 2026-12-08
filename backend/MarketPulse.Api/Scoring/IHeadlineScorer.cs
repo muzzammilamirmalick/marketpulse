@@ -1,7 +1,8 @@
 namespace MarketPulse.Api.Scoring;
 
 // Score runs from -1 (very negative) to +1 (very positive).
-public record ScoreResult(double Score, string Reason);
+// ScoredBy says where the score came from when it differs from the scorer's name.
+public record ScoreResult(double Score, string Reason, string? ScoredBy = null);
 
 public interface IHeadlineScorer
 {

@@ -7,6 +7,7 @@ public static class RateLimitSetup
 {
     public const string WatchlistAddPolicy = "watchlist-add";
     public const string AuthPolicy = "auth";
+    public const string DemoLoginPolicy = "demo-login";
 
     public static IServiceCollection AddApiRateLimits(this IServiceCollection services)
     {
@@ -36,6 +37,14 @@ public static class RateLimitSetup
                 {
                     PermitLimit = 10,
                     Window = TimeSpan.FromMinutes(1),
+                }));
+
+            // Each demo click creates an account, so one IP address gets 5 every 10 minutes.
+            options.AddPolicy(DemoLoginPolicy, context =>
+                RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "unknown", _ => new FixedWindowRateLimiterOptions
+                {
+                    PermitLimit = 5,
+                    Window = TimeSpan.FromMinutes(10),
                 }));
         });
         return services;

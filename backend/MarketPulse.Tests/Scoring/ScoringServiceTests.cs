@@ -30,7 +30,7 @@ public class ScoringServiceTests
     {
         _db.Articles.Add(new Article
         {
-            Symbol = "AAPL",
+            Symbol = "ZPHR",
             Headline = headline,
             Url = Guid.NewGuid().ToString(),
             PublishedAtUtc = new DateTime(2026, 12, 8).AddMinutes(-minutesAgo),
@@ -43,9 +43,9 @@ public class ScoringServiceTests
     {
         var service = CreateService();
 
-        await service.GetOrScoreAsync("Apple beats estimates");
+        await service.GetOrScoreAsync("Zephyrline beats estimates");
         await _db.SaveChangesAsync();
-        await service.GetOrScoreAsync("Apple beats estimates");
+        await service.GetOrScoreAsync("Zephyrline beats estimates");
 
         _scorer.Verify(s => s.ScoreAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Once);
         Assert.Single(_db.HeadlineScores);
@@ -56,8 +56,8 @@ public class ScoringServiceTests
     {
         var service = CreateService();
 
-        await service.GetOrScoreAsync("Apple beats estimates");
-        await service.GetOrScoreAsync("  apple   BEATS estimates ");
+        await service.GetOrScoreAsync("Zephyrline beats estimates");
+        await service.GetOrScoreAsync("  zephyrline   BEATS estimates ");
 
         Assert.Equal(1, service.ScorerCalls);
     }
@@ -65,11 +65,11 @@ public class ScoringServiceTests
     [Fact]
     public async Task ScorePending_SharesOneScoreBetweenDuplicateHeadlines()
     {
-        AddArticle("Apple raises guidance");
-        AddArticle("Apple raises guidance");
-        AddArticle("Apple names new board member");
+        AddArticle("Zephyrline raises guidance");
+        AddArticle("Zephyrline raises guidance");
+        AddArticle("Zephyrline names new board member");
 
-        await CreateService().ScorePendingAsync("AAPL");
+        await CreateService().ScorePendingAsync("ZPHR");
 
         Assert.All(_db.Articles, a => Assert.NotNull(a.HeadlineScoreId));
         Assert.Equal(2, _db.HeadlineScores.Count());
@@ -89,7 +89,7 @@ public class ScoringServiceTests
         AddArticle("Old cached headline", minutesAgo: 3);
 
         var service = CreateService(limit: 1);
-        await service.ScorePendingAsync("AAPL");
+        await service.ScorePendingAsync("ZPHR");
 
         Assert.Equal(1, service.ScorerCalls);
         Assert.NotNull(_db.Articles.Single(a => a.Headline == "New one").HeadlineScoreId);
@@ -104,7 +104,7 @@ public class ScoringServiceTests
             .ThrowsAsync(new ScoringFailedException("declined"));
         AddArticle("Bad one");
 
-        await CreateService().ScorePendingAsync("AAPL");
+        await CreateService().ScorePendingAsync("ZPHR");
 
         Assert.Empty(_db.HeadlineScores);
         Assert.Null(_db.Articles.Single().HeadlineScoreId);

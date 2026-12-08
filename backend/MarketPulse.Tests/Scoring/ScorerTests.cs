@@ -9,7 +9,7 @@ public class ScorerTests
     [Fact]
     public async Task Keywords_PositiveHeadline_ScoresAboveZero()
     {
-        var result = await _keywords.ScoreAsync("Apple beats estimates and raises guidance");
+        var result = await _keywords.ScoreAsync("Zephyrline beats estimates and raises guidance");
         Assert.True(result.Score > 0);
         Assert.Contains("beats", result.Reason);
     }
@@ -17,14 +17,14 @@ public class ScorerTests
     [Fact]
     public async Task Keywords_NegativeHeadline_ScoresBelowZero()
     {
-        var result = await _keywords.ScoreAsync("Tesla recalls cars, shares fall");
+        var result = await _keywords.ScoreAsync("Vexla recalls cars, shares fall");
         Assert.True(result.Score < 0);
     }
 
     [Fact]
     public async Task Keywords_NoSignalWords_IsNeutral()
     {
-        var result = await _keywords.ScoreAsync("Microsoft hosts developer conference");
+        var result = await _keywords.ScoreAsync("Quillwind hosts developer conference");
         Assert.Equal(0, result.Score);
     }
 
@@ -52,15 +52,15 @@ public class ScorerTests
     public async Task TemplateSummary_MentionsCountToneAndExtremes()
     {
         var writer = new TemplateSummaryWriter();
-        string text = await writer.WriteAsync("AAPL",
+        string text = await writer.WriteAsync("ZPHR",
         [
-            new ScoredHeadline("Apple beats estimates", 0.8),
-            new ScoredHeadline("Apple faces lawsuit", -0.5),
-            new ScoredHeadline("Apple raises dividend", 0.6),
+            new ScoredHeadline("Zephyrline beats estimates", 0.8),
+            new ScoredHeadline("Zephyrline faces lawsuit", -0.5),
+            new ScoredHeadline("Zephyrline raises dividend", 0.6),
         ]);
 
-        Assert.StartsWith("3 headlines for AAPL, mildly positive overall (average +0.30).", text);
-        Assert.Contains("Most positive: \"Apple beats estimates\"", text);
-        Assert.Contains("Most negative: \"Apple faces lawsuit\"", text);
+        Assert.StartsWith("3 headlines for ZPHR, mildly positive overall (average +0.30).", text);
+        Assert.Contains("Most positive: \"Zephyrline beats estimates\"", text);
+        Assert.Contains("Most negative: \"Zephyrline faces lawsuit\"", text);
     }
 }

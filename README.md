@@ -117,7 +117,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173, create an account, and add `AAPL`. The sample data covers AAPL, MSFT, NVDA, TSLA, JPM, AMZN, GOOGL and META, with about a year of invented prices and headlines. Dates are moved forward so the newest day is always recent. The header shows "Sample data" so nobody mistakes it for real prices.
+Open http://localhost:5173, create an account, and add `ZPHR`. The sample data covers eight made-up companies (ZPHR, QWNT, BLTX, VXLA, MRWD, FJRD, KRVO and HYVN), with about a year of invented prices and headlines. Dates are moved forward so the newest day is always recent. The header shows "Sample data" so nobody mistakes it for real prices.
 
 ## Add real keys
 

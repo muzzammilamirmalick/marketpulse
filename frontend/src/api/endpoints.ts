@@ -4,6 +4,7 @@ import type {
   ChartPoint,
   ChartRange,
   CorrelationResult,
+  Me,
   NewsEntry,
   SignalEntry,
   StatusEntry,
@@ -22,7 +23,10 @@ export const login = (email: string, password: string) =>
 
 export const logout = () => request<void>('/api/account/logout', { method: 'POST' })
 
-export const getMe = () => request<{ email: string }>('/api/account/me')
+export const getMe = () => request<Me>('/api/account/me')
+
+// Signs in as a fresh demo account. No sign-up needed.
+export const demoLogin = () => request<void>('/api/demo/login', { method: 'POST' })
 
 export const getStatus = () => request<StatusEntry>('/api/status')
 

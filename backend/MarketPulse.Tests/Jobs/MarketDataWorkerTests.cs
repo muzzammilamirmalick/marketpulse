@@ -45,16 +45,16 @@ public class MarketDataWorkerTests
         using (var db = TestDb.Create(_dbName))
         {
             db.WatchlistItems.AddRange(
-                new WatchlistItem { UserId = "a", Symbol = "AAPL" },
-                new WatchlistItem { UserId = "b", Symbol = "AAPL" },
-                new WatchlistItem { UserId = "b", Symbol = "MSFT" });
+                new WatchlistItem { UserId = "a", Symbol = "ZPHR" },
+                new WatchlistItem { UserId = "b", Symbol = "ZPHR" },
+                new WatchlistItem { UserId = "b", Symbol = "QWNT" });
             db.SaveChanges();
         }
 
         await worker.RunOnceAsync(CancellationToken.None);
 
-        _market.Verify(m => m.GetDailyClosesAsync("AAPL", It.IsAny<CancellationToken>()), Times.Once);
-        _market.Verify(m => m.GetDailyClosesAsync("MSFT", It.IsAny<CancellationToken>()), Times.Once);
+        _market.Verify(m => m.GetDailyClosesAsync("ZPHR", It.IsAny<CancellationToken>()), Times.Once);
+        _market.Verify(m => m.GetDailyClosesAsync("QWNT", It.IsAny<CancellationToken>()), Times.Once);
         using var check = TestDb.Create(_dbName);
         Assert.Equal(2, check.DailyPrices.Count());
     }

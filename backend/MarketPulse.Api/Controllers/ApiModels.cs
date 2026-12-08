@@ -23,7 +23,8 @@ public record NewsEntry(
     string Url,
     DateTime PublishedAtUtc,
     double? Score,
-    string? Reason);
+    string? Reason,
+    string? ScoredBy);
 
 public record SummaryEntry(DateOnly Date, string Text, int HeadlineCount, double AverageScore, DateTime UpdatedAtUtc);
 
@@ -31,4 +32,4 @@ public record SignalEntry(int Id, DateOnly Date, string Type, string Message, do
 
 public record AlertEntry(int Id, string Symbol, DateOnly Date, string Type, string Message, bool IsRead, bool EmailSent, DateTime CreatedAtUtc);
 
-public record StatusEntry(string MarketData, string Scoring, bool EmailAlerts);
+public record StatusEntry(string MarketData, string Scoring, bool EmailAlerts, bool DemoEnabled, int? AiCallsLeftThisHour);

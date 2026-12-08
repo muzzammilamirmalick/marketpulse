@@ -17,8 +17,8 @@ public class WatchlistControllerTests
 
     private WatchlistController CreateController(string userId = "user-1")
     {
-        _market.Setup(m => m.FindTickerAsync("AAPL", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new TickerInfo("AAPL", "Apple"));
+        _market.Setup(m => m.FindTickerAsync("ZPHR", It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new TickerInfo("ZPHR", "Zephyrline"));
 
         var controller = new WatchlistController(_db, _market.Object, new RefreshQueue(), new FixedClock(new DateTime(2026, 12, 8)));
         var identity = new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, userId)], "test");
@@ -56,12 +56,12 @@ public class WatchlistControllerTests
     [Fact]
     public async Task Add_ValidTicker_SavesItForThisUserOnly()
     {
-        var result = await CreateController().Add(new AddTickerRequest(" aapl "), default);
+        var result = await CreateController().Add(new AddTickerRequest(" zphr "), default);
 
         Assert.IsType<CreatedResult>(result);
         WatchlistItem item = Assert.Single(_db.WatchlistItems);
-        Assert.Equal(("user-1", "AAPL"), (item.UserId, item.Symbol));
-        Assert.Equal("Apple", _db.Stocks.Single().Name);
+        Assert.Equal(("user-1", "ZPHR"), (item.UserId, item.Symbol));
+        Assert.Equal("Zephyrline", _db.Stocks.Single().Name);
 
         var otherUsersList = await CreateController("user-2").Get(default);
         Assert.Empty(otherUsersList);
@@ -70,8 +70,8 @@ public class WatchlistControllerTests
     [Fact]
     public async Task Add_SameTickerTwice_Returns409()
     {
-        await CreateController().Add(new AddTickerRequest("AAPL"), default);
-        var result = await CreateController().Add(new AddTickerRequest("AAPL"), default);
+        await CreateController().Add(new AddTickerRequest("ZPHR"), default);
+        var result = await CreateController().Add(new AddTickerRequest("ZPHR"), default);
 
         Assert.Equal(409, StatusOf(result));
     }
@@ -80,11 +80,11 @@ public class WatchlistControllerTests
     public async Task Remove_DeletesOnlyFromThisUsersList()
     {
         _db.WatchlistItems.AddRange(
-            new WatchlistItem { UserId = "user-1", Symbol = "AAPL" },
-            new WatchlistItem { UserId = "user-2", Symbol = "AAPL" });
+            new WatchlistItem { UserId = "user-1", Symbol = "ZPHR" },
+            new WatchlistItem { UserId = "user-2", Symbol = "ZPHR" });
         _db.SaveChanges();
 
-        var result = await CreateController().Remove("aapl", default);
+        var result = await CreateController().Remove("zphr", default);
 
         Assert.IsType<NoContentResult>(result);
         Assert.Equal("user-2", _db.WatchlistItems.Single().UserId);

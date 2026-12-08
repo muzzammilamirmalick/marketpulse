@@ -1,0 +1,898 @@
+{
+  "Zephyrline beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Zephyrline raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Zephyrline to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Zephyrline announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Zephyrline shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Zephyrline wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Zephyrline reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Zephyrline expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Zephyrline cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Zephyrline raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Zephyrline misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Zephyrline cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Zephyrline to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Zephyrline faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Zephyrline shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Zephyrline recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Zephyrline loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Zephyrline hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Zephyrline": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Zephyrline warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Zephyrline to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Zephyrline schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Zephyrline names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Zephyrline this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Zephyrline files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Zephyrline hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Zephyrline updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Zephyrline shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Quillwind beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Quillwind raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Quillwind to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Quillwind announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Quillwind shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Quillwind wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Quillwind reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Quillwind expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Quillwind cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Quillwind raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Quillwind misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Quillwind cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Quillwind to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Quillwind faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Quillwind shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Quillwind recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Quillwind loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Quillwind hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Quillwind": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Quillwind warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Quillwind to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Quillwind schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Quillwind names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Quillwind this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Quillwind files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Quillwind hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Quillwind updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Quillwind shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Boltrix beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Boltrix raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Boltrix to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Boltrix announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Boltrix shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Boltrix wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Boltrix reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Boltrix expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Boltrix cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Boltrix raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Boltrix misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Boltrix cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Boltrix to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Boltrix faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Boltrix shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Boltrix recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Boltrix loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Boltrix hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Boltrix": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Boltrix warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Boltrix to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Boltrix schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Boltrix names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Boltrix this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Boltrix files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Boltrix hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Boltrix updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Boltrix shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Vexla beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Vexla raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Vexla to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Vexla announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Vexla shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Vexla wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Vexla reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Vexla expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Vexla cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Vexla raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Vexla misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Vexla cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Vexla to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Vexla faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Vexla shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Vexla recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Vexla loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Vexla hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Vexla": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Vexla warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Vexla to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Vexla schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Vexla names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Vexla this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Vexla files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Vexla hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Vexla updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Vexla shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Marrowood beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Marrowood raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Marrowood to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Marrowood announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Marrowood shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Marrowood wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Marrowood reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Marrowood expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Marrowood cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Marrowood raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Marrowood misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Marrowood cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Marrowood to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Marrowood faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Marrowood shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Marrowood recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Marrowood loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Marrowood hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Marrowood": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Marrowood warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Marrowood to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Marrowood schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Marrowood names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Marrowood this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Marrowood files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Marrowood hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Marrowood updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Marrowood shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Fjordline beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Fjordline raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Fjordline to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Fjordline announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Fjordline shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Fjordline wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Fjordline reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Fjordline expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Fjordline cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Fjordline raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Fjordline misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Fjordline cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Fjordline to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Fjordline faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Fjordline shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Fjordline recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Fjordline loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Fjordline hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Fjordline": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Fjordline warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Fjordline to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Fjordline schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Fjordline names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Fjordline this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Fjordline files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Fjordline hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Fjordline updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Fjordline shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Kerova beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Kerova raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Kerova to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Kerova announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Kerova shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Kerova wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Kerova reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Kerova expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Kerova cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Kerova raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Kerova misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Kerova cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Kerova to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Kerova faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Kerova shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Kerova recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Kerova loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Kerova hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Kerova": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Kerova warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Kerova to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Kerova schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Kerova names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Kerova this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Kerova files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Kerova hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Kerova updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Kerova shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  },
+  "Hyvana beats quarterly earnings estimates": {
+    "score": 0.7,
+    "reason": "Beating earnings estimates usually lifts the stock."
+  },
+  "Hyvana raises full-year revenue guidance": {
+    "score": 0.75,
+    "reason": "Higher guidance signals management expects stronger sales."
+  },
+  "Analysts upgrade Hyvana to buy": {
+    "score": 0.6,
+    "reason": "An analyst upgrade often draws new buyers."
+  },
+  "Hyvana announces new share buyback program": {
+    "score": 0.5,
+    "reason": "Buybacks return cash to shareholders and support the price."
+  },
+  "Hyvana shares rise on strong product demand": {
+    "score": 0.55,
+    "reason": "Strong demand points to healthy future sales."
+  },
+  "Hyvana wins major enterprise contract": {
+    "score": 0.6,
+    "reason": "A large contract adds reliable revenue."
+  },
+  "Hyvana reports record quarterly sales": {
+    "score": 0.7,
+    "reason": "Record sales show the business is growing."
+  },
+  "Hyvana expands into new markets with upbeat outlook": {
+    "score": 0.45,
+    "reason": "Expansion with a confident outlook suggests growth ahead."
+  },
+  "Investors cheer Hyvana cost-cutting plan": {
+    "score": 0.4,
+    "reason": "Lower costs can raise profits, and investors reacted well."
+  },
+  "Hyvana raises dividend for shareholders": {
+    "score": 0.45,
+    "reason": "A higher dividend signals confidence in steady cash flow."
+  },
+  "Hyvana misses quarterly earnings estimates": {
+    "score": -0.7,
+    "reason": "Missing estimates usually pushes the stock down."
+  },
+  "Hyvana cuts full-year revenue guidance": {
+    "score": -0.75,
+    "reason": "Lower guidance means management expects weaker sales."
+  },
+  "Analysts downgrade Hyvana to sell": {
+    "score": -0.6,
+    "reason": "A downgrade to sell can trigger selling."
+  },
+  "Hyvana faces new regulatory investigation": {
+    "score": -0.55,
+    "reason": "An investigation creates legal risk and uncertainty."
+  },
+  "Hyvana shares fall after weak sales report": {
+    "score": -0.6,
+    "reason": "Weak sales point to slowing business."
+  },
+  "Hyvana recalls products over safety concerns": {
+    "score": -0.65,
+    "reason": "Recalls cost money and can hurt the brand."
+  },
+  "Hyvana loses key executive amid restructuring": {
+    "score": -0.45,
+    "reason": "Losing a leader during a shake-up adds uncertainty."
+  },
+  "Hyvana hit by lawsuit over business practices": {
+    "score": -0.5,
+    "reason": "A lawsuit may lead to fines and bad press."
+  },
+  "Supply chain problems weigh on Hyvana": {
+    "score": -0.45,
+    "reason": "Supply problems can delay products and cut sales."
+  },
+  "Hyvana warns of slowing customer demand": {
+    "score": -0.65,
+    "reason": "A demand warning suggests lower future revenue."
+  },
+  "Hyvana to hold annual shareholder meeting": {
+    "score": 0,
+    "reason": "A routine meeting with no clear effect on the business."
+  },
+  "Hyvana schedules earnings call for next month": {
+    "score": 0,
+    "reason": "Announcing a date says nothing about the results."
+  },
+  "Hyvana names new board member": {
+    "score": 0.05,
+    "reason": "Board changes rarely move the stock on their own."
+  },
+  "What to watch from Hyvana this week": {
+    "score": 0,
+    "reason": "A preview with no new information."
+  },
+  "Hyvana files routine quarterly report": {
+    "score": 0,
+    "reason": "A routine filing with no surprise in the headline."
+  },
+  "Hyvana hosts developer conference": {
+    "score": 0.1,
+    "reason": "Events can build interest, but the headline has no news."
+  },
+  "Hyvana updates its corporate website": {
+    "score": 0,
+    "reason": "A website update has no effect on the business."
+  },
+  "Hyvana shares trade flat in quiet session": {
+    "score": 0,
+    "reason": "Flat trading shows no reaction either way."
+  }
+}

@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using MarketPulse.Api.Data;
+using MarketPulse.Api.Demo;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +15,11 @@ public class AccountController(SignInManager<AppUser> signInManager) : Controlle
 {
     [HttpGet("me")]
     [Authorize]
-    public IActionResult Me() => Ok(new { email = User.FindFirstValue(ClaimTypes.Email) ?? User.Identity?.Name });
+    public IActionResult Me()
+    {
+        string? email = User.FindFirstValue(ClaimTypes.Email) ?? User.Identity?.Name;
+        return Ok(new { email, isDemo = DemoService.IsDemoEmail(email) });
+    }
 
     [HttpPost("logout")]
     [Authorize]

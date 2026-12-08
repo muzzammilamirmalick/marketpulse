@@ -85,7 +85,7 @@ public class ScoringService(
             Headline = headline,
             Score = result.Score,
             Reason = result.Reason,
-            ScoredBy = scorer.Name,
+            ScoredBy = result.ScoredBy ?? scorer.Name,
             ScoredAtUtc = clock.GetUtcNow().UtcDateTime,
         };
         db.HeadlineScores.Add(row);

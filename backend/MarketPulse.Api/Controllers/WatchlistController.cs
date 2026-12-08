@@ -22,7 +22,7 @@ public partial class WatchlistController(
 {
     private const int MaxTickersPerUser = 20;
 
-    // Letters, plus dots and dashes for symbols like BRK.B. Checked before we call the provider.
+    // Letters, plus dots and dashes for symbols like ABC.B. Checked before we call the provider.
     [GeneratedRegex("^[A-Z][A-Z.-]{0,9}$")]
     private static partial Regex SymbolPattern();
 
@@ -52,7 +52,7 @@ public partial class WatchlistController(
         string symbol = (request.Symbol ?? "").Trim().ToUpperInvariant();
         if (!SymbolPattern().IsMatch(symbol))
         {
-            return Problem("Enter a ticker symbol like AAPL.", statusCode: 400);
+            return Problem("Enter a ticker symbol like ZPHR.", statusCode: 400);
         }
 
         List<string> current = await db.WatchlistItems.Where(w => w.UserId == UserId).Select(w => w.Symbol).ToListAsync(cancellationToken);
