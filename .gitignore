@@ -1,0 +1,26 @@
+# .NET build output
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Frontend
+node_modules/
+frontend/dist/
+coverage/
+
+# Built frontend copied into the API for production
+backend/MarketPulse.Api/wwwroot/
+
+# Secrets and local settings (keys live in user-secrets or Azure app settings)
+.env
+.env.*
+appsettings.Development.local.json
+*.pfx
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

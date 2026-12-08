@@ -1,0 +1,34 @@
+[
+  {
+    "symbol": "AAPL",
+    "name": "Apple"
+  },
+  {
+    "symbol": "MSFT",
+    "name": "Microsoft"
+  },
+  {
+    "symbol": "NVDA",
+    "name": "Nvidia"
+  },
+  {
+    "symbol": "TSLA",
+    "name": "Tesla"
+  },
+  {
+    "symbol": "JPM",
+    "name": "JPMorgan Chase"
+  },
+  {
+    "symbol": "AMZN",
+    "name": "Amazon"
+  },
+  {
+    "symbol": "GOOGL",
+    "name": "Alphabet"
+  },
+  {
+    "symbol": "META",
+    "name": "Meta Platforms"
+  }
+]
