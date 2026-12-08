@@ -1,0 +1,14 @@
+{
+  "name": "marketpulse-tools",
+  "private": true,
+  "type": "module",
+  "description": "Scripts for sample data, screenshots and the README GIF.",
+  "scripts": {
+    "record": "node record-demo.mjs"
+  },
+  "devDependencies": {
+    "gifenc": "^1.0.3",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0"
+  }
+}

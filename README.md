@@ -2,12 +2,17 @@
 
 MarketPulse tracks stocks, reads the news about them, scores each headline from -1 to +1 with Claude, and draws that score next to the price so you can see whether the news moved the stock.
 
-> **For learning and demo use. Not financial advice.**
+![MarketPulse demo: one click into the demo, a click on the chart loads that day's scored headlines](docs/demo.gif)
 
-![Dashboard](docs/screenshots/dashboard.png)
+> **For learning and demo use. Not financial advice.** All companies, prices and headlines in the demo are made up.
+
+| Price and sentiment | Headlines for a day | Signals |
+| --- | --- | --- |
+| ![Dashboard](frontend/public/screenshots/dashboard.png) | ![Headlines](frontend/public/screenshots/headlines.png) | ![Signals](frontend/public/screenshots/signals.png) |
 
 ## Features
 
+- **One-click demo.** "Try the demo" on the landing page signs you in to a ready-made demo account. No sign-up.
 - **Watchlist.** Each user has their own list. Tickers are checked against the data provider before they are added.
 - **Price and sentiment chart.** Daily close for 1 month, 3 months or 1 year, with the daily average headline score as bars on a second axis. Click a day to see its headlines.
 - **News feed.** Headlines with source, time, a green, grey or red score badge, and a one-sentence reason for the score.
@@ -78,9 +83,26 @@ The score is clamped to the range -1 to +1 and rounded to two decimals.
 
 **Cache.** Before scoring, the headline is lower-cased, its spaces are collapsed, and it is hashed with SHA-256. If that hash is already in the `HeadlineScores` table, the saved score is reused. The same headline is never sent to Claude twice, even when it appears for several tickers or on several days. Each refresh is also capped at 40 new Claude calls per ticker (`Scoring:MaxNewHeadlinesPerRun`), so a busy news day cannot run up a big bill. Cached headlines do not count toward the cap.
 
-**Without a key.** `KeywordHeadlineScorer` counts positive words (beats, raises, upgrade) and negative words (misses, cuts, lawsuit) and scores the difference. It is crude but free, and the rest of the app works the same.
+**Without a key, or when the hourly budget is used up,** the app falls back in this order:
+
+1. **Saved sample scores** (`SampleData/scores.json`): a score and reason written ahead of time for every sample headline.
+2. **Keyword scorer:** counts positive words (beats, raises, upgrade) and negative words (misses, cuts, lawsuit) and scores the difference. Crude but free.
+
+Each headline in the news feed says which of these scored it.
 
 **Daily sentiment** is the average score of a day's headlines. A day counts as positive in the correlation view when that average is above +0.1.
+
+## The demo and cost controls
+
+The public site is meant for someone who visits once, so the demo needs no account and cannot run up a bill.
+
+- **One click.** "Try the demo" calls `POST /api/demo/login`, which creates a fresh demo account and signs it in. Every visitor gets their own account, so one person removing tickers does not spoil the demo for the next.
+- **Ready on arrival.** New demo accounts start with five sample tickers and their most recent alerts. A hidden showcase account watches the same tickers, so the background job keeps their prices, scores, summaries and signals up to date.
+- **Made-up companies only.** The sample data uses invented companies such as Zephyrline Aerospace (ZPHR) and Boltrix Semiconductors (BLTX). The demo only runs on sample data.
+- **Nightly reset.** At 03:00 UTC, `DemoResetWorker` deletes demo accounts older than an hour, along with their watchlists and alerts.
+- **Locked down.** Demo accounts have no password, cannot change their email or password, and are never emailed. Starting a demo is limited to 5 times per 10 minutes per IP address.
+- **The key stays on the server.** The Anthropic key is read from server settings only. The browser never receives it, and `/api/status` only reports whether Claude is switched on.
+- **Hourly AI budget.** `AiBudget` caps Claude calls for the whole app at 30 an hour (`Scoring:MaxAiCallsPerHour`). Scores are cached, so each headline costs at most one call. After the cap, the saved sample scores and template summaries take over until the next hour. The header shows how many calls are left.
 
 ## Run it locally with the sample data
 
@@ -153,17 +175,23 @@ dotnet user-secrets set "Alerts:FromAddress" "alerts@yourdomain.com" --project b
 ## Tests
 
 ```bash
-dotnet test                 # 65 API tests (xUnit, Moq, EF Core in-memory)
-cd frontend && npm test     # 18 frontend tests (Vitest, Testing Library)
+dotnet test                 # 81 API tests (xUnit, Moq, EF Core in-memory)
+cd frontend && npm test     # 22 frontend tests (Vitest, Testing Library)
 ```
 
-The API tests mock the data sources and the scorer, so no keys or database are needed. They cover the signal rules, the correlation math, the score cache, the background job, the request throttle and the watchlist rules. GitHub Actions runs both suites on every push.
+The API tests mock the data sources and the scorer, so no keys or database are needed. They cover the signal rules, the correlation math, the score cache, the AI budget and fallbacks, the demo accounts and nightly reset, the background job, the request throttle and the watchlist rules. GitHub Actions runs both suites on every push.
+
+To retake the screenshots and the GIF, start the API with the built frontend (`cd frontend && npm run build`, then `dotnet run --project backend/MarketPulse.Api`) and run:
+
+```bash
+cd tools && npm install && npm run record -- http://localhost:5088
+```
 
 ## Security
 
 - Login with ASP.NET Core Identity and an HTTP-only cookie. Every watchlist and alert query is filtered by the signed-in user.
 - Accounts lock for a few minutes after 5 wrong passwords.
-- Rate limits: 120 requests a minute per user, 10 ticker adds a minute, 10 login or register attempts a minute per IP address.
+- Rate limits: 120 requests a minute per user, 10 ticker adds a minute, 10 login or register attempts a minute per IP address, and 5 demo starts per 10 minutes per IP address.
 - Keys are only read from configuration. Error logs record the message, never the request URL that carries the Alpha Vantage key.
 
 ## Project layout
@@ -177,12 +205,13 @@ backend/MarketPulse.Api
   Signals/      SignalRules (plain C# rules), SignalService
   Analysis/     CorrelationCalculator, shared queries
   Alerts/       In-app alerts and SMTP email
+  Demo/         One-click demo accounts and the nightly reset
   Controllers/  The JSON API used by the React app
   Security/     Identity and rate limit setup
 backend/MarketPulse.Tests   xUnit tests
 frontend/                   React + Vite + TypeScript app
-tools/                      Script that generated the sample data
-docs/                       Azure deploy plan and screenshots
+tools/                      Sample data generator, screenshot and GIF recorder
+docs/                       Azure deploy plan and the README GIF
 ```
 
 ## Deploying
