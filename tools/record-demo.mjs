@@ -94,10 +94,20 @@ await page.mouse.wheel(0, 200);
 await pause(2000);
 await page.screenshot({ path: `${shotsDir}/headlines.png` });
 
-// 4. Scroll to the signals and correlation cards.
-await page.getByRole("heading", { name: /Signals/ }).scrollIntoViewIfNeeded();
-await pause(1800);
-await page.screenshot({ path: `${shotsDir}/signals.png` });
+// 4. A close-up of the signals and "does good news lead to a rise" cards.
+// The dashboard fits on one screen, so a plain screenshot here would match the headlines one.
+const signalsCard = page.getByRole("heading", { name: /Signals/ }).locator("xpath=ancestor::section[1] | ancestor::div[contains(@class,'card')][1]").first();
+const riseCard = page.getByRole("heading", { name: /good news/i }).locator("xpath=ancestor::section[1] | ancestor::div[contains(@class,'card')][1]").first();
+const a = await riseCard.boundingBox();
+const b = await signalsCard.boundingBox();
+const pad = 16;
+const left = Math.max(0, Math.min(a.x, b.x) - pad);
+const top = Math.max(0, Math.min(a.y, b.y) - pad);
+const right = Math.min(width, Math.max(a.x + a.width, b.x + b.width) + pad);
+const bottom = Math.min(height, Math.max(a.y + a.height, b.y + b.height) + pad);
+await page.mouse.move(5, 5); // Keep the cursor dot out of the close-up.
+await pause(1200);
+await page.screenshot({ path: `${shotsDir}/signals.png`, clip: { x: left, y: top, width: right - left, height: bottom - top } });
 
 // 5. Back to the top, switch to the 1 year view, then pick another ticker.
 await page.evaluate(() => window.scrollTo({ top: 0, behavior: "smooth" }));

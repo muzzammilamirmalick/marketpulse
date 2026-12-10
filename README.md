@@ -2,6 +2,8 @@
 
 MarketPulse tracks stocks, reads the news about them, scores each headline from -1 to +1 with Claude, and draws that score next to the price so you can see whether the news moved the stock.
 
+**Live demo:** [marketpulse-muzz.azurewebsites.net](https://marketpulse-muzz.azurewebsites.net). Click **Try the demo**, no sign up needed.
+
 ![MarketPulse demo: one click into the demo, a click on the chart loads that day's scored headlines](docs/demo.gif)
 
 > **For learning and demo use. Not financial advice.** All companies, prices and headlines in the demo are made up.

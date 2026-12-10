@@ -24,3 +24,7 @@ appsettings.Development.local.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Deploy output
+publish/
+marketpulse.zip
